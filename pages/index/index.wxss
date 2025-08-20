@@ -1,0 +1,312 @@
+/* pages/index/index.wxss */
+.index-container {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 顶部用户信息区域 */
+.header-section {
+  background: linear-gradient(135deg, #1890FF 0%, #40A9FF 100%);
+  padding: 32rpx 32rpx 48rpx;
+  color: #FFFFFF;
+}
+
+.user-greeting {
+  margin-bottom: 32rpx;
+}
+
+.greeting-text {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.greeting-subtitle {
+  display: block;
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+.user-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 32rpx;
+}
+
+/* 输入区域 */
+.input-section {
+  margin: -24rpx 32rpx 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.section-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.section-link {
+  font-size: 28rpx;
+  color: #1890FF;
+}
+
+.input-wrapper {
+  border: 2rpx solid #E8E8E8;
+  border-radius: 12rpx;
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.input-wrapper.focus {
+  border-color: #1890FF;
+}
+
+.word-input {
+  min-height: 200rpx !important;
+  padding: 24rpx !important;
+  font-size: 30rpx !important;
+  line-height: 1.6 !important;
+}
+
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #FAFAFA;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.word-count {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.input-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+/* 单词预览 */
+.word-preview {
+  margin-top: 24rpx;
+}
+
+.preview-header {
+  margin-bottom: 16rpx;
+}
+
+.preview-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+.word-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.word-tag {
+  margin: 0 !important;
+}
+
+/* 操作按钮区域 */
+.action-section {
+  padding: 0 32rpx 32rpx;
+}
+
+.generate-btn {
+  height: 96rpx !important;
+  border-radius: 48rpx !important;
+  font-size: 32rpx !important;
+  font-weight: 500 !important;
+}
+
+.action-tips {
+  text-align: center;
+  margin-top: 16rpx;
+}
+
+.tips-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 最近任务区域 */
+.recent-section {
+  margin: 0 32rpx 32rpx;
+}
+
+.recent-list {
+  margin-top: 16rpx;
+}
+
+.recent-item {
+  margin-bottom: 16rpx;
+  padding: 24rpx !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.recent-item:active {
+  transform: scale(0.98);
+  background: #F8F8F8;
+}
+
+.recent-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recent-info {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.recent-words {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-meta {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.recent-status {
+  flex-shrink: 0;
+}
+
+/* 快捷操作区域 */
+.quick-section {
+  margin: 0 32rpx 32rpx;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 16rpx;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quick-item:active {
+  transform: scale(0.95);
+}
+
+.quick-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.quick-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  padding: 32rpx;
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .stat-divider {
+    margin: 0 24rpx;
+  }
+  
+  .word-tags {
+    gap: 8rpx;
+  }
+  
+  .quick-actions {
+    gap: 16rpx;
+  }
+}
+
+/* 加载状态 */
+.generating .generate-btn {
+  opacity: 0.7;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 64rpx 32rpx;
+  color: #999999;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}

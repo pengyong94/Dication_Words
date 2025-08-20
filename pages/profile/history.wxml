@@ -1,0 +1,139 @@
+<!--pages/profile/history.wxml-->
+<view class="history-container">
+  <!-- 搜索和筛选区域 -->
+  <view class="search-section">
+    <t-search 
+      value="{{searchKeyword}}" 
+      placeholder="搜索单词或日期"
+      bind:change="onSearchChange"
+      bind:submit="onSearchSubmit"
+      bind:clear="onSearchClear"
+    />
+  </view>
+
+  <!-- 标签筛选 -->
+  <view class="filter-section">
+    <t-tabs value="{{activeTab}}" bind:change="onTabChange" space-evenly>
+      <t-tab-panel label="全部" value="all" />
+      <t-tab-panel label="已完成" value="completed" />
+      <t-tab-panel label="未完成" value="incomplete" />
+    </t-tabs>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="history-list" wx:if="{{!loading && historyList.length > 0}}">
+    <view class="history-item" 
+          wx:for="{{historyList}}" 
+          wx:key="_id"
+          bindtap="viewTaskDetail"
+          data-task-id="{{item._id}}">
+      
+      <!-- 日期标签 -->
+      <view class="date-section" wx:if="{{item.showDate}}">
+        <view class="date-line"></view>
+        <view class="date-text">{{item.dateLabel}}</view>
+        <view class="date-line"></view>
+      </view>
+
+      <!-- 任务卡片 -->
+      <view class="task-card">
+        <view class="task-header">
+          <view class="task-time">{{item.timeLabel}}</view>
+          <t-tag 
+            theme="{{item.status === 'completed' ? 'success' : 'warning'}}" 
+            variant="light"
+            size="small">
+            {{item.status === 'completed' ? '已完成' : '未完成'}}
+          </t-tag>
+        </view>
+
+        <view class="task-content">
+          <view class="word-info">
+            <text class="word-count">{{item.words.length}} 个单词</text>
+            <text class="word-preview">{{item.wordPreview}}</text>
+          </view>
+          
+          <view class="task-stats" wx:if="{{item.status === 'completed'}}">
+            <view class="stat-item">
+              <text class="stat-label">用时</text>
+              <text class="stat-value">{{item.duration}}</text>
+            </view>
+            <view class="stat-item" wx:if="{{item.accuracy !== undefined}}">
+              <text class="stat-label">准确率</text>
+              <text class="stat-value">{{item.accuracy}}%</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="task-actions">
+          <t-button 
+            theme="light" 
+            size="small" 
+            bind:tap="continueTask"
+            data-task-id="{{item._id}}"
+            data-completed="{{item.status === 'completed'}}"
+            catch:tap="stopPropagation">
+            {{item.status === 'completed' ? '重新练习' : '继续练习'}}
+          </t-button>
+          
+          <t-button 
+            theme="light" 
+            size="small" 
+            bind:tap="deleteTask"
+            data-task-id="{{item._id}}"
+            catch:tap="stopPropagation">
+            删除
+          </t-button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <t-button 
+        theme="light" 
+        loading="{{loadingMore}}"
+        bind:tap="loadMore">
+        {{loadingMore ? '加载中...' : '加载更多'}}
+      </t-button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <t-loading theme="circular" size="48rpx" />
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-section" wx:if="{{!loading && historyList.length === 0}}">
+    <t-empty 
+      icon="history" 
+      description="{{searchKeyword ? '没有找到相关记录' : '还没有听写记录'}}"
+    >
+      <t-button 
+        theme="primary" 
+        size="large"
+        bind:tap="goToHome"
+        wx:if="{{!searchKeyword}}">
+        开始第一次听写
+      </t-button>
+    </t-empty>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-footer" wx:if="{{!loading && historyList.length > 0}}">
+    <view class="stats-item">
+      <text class="stats-number">{{totalTasks}}</text>
+      <text class="stats-label">总练习次数</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{totalWords}}</text>
+      <text class="stats-label">累计单词数</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{studyDays}}</text>
+      <text class="stats-label">学习天数</text>
+    </view>
+  </view>
+</view>

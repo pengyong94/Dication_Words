@@ -1,0 +1,24 @@
+{
+  "name": "dictation-word",
+  "version": "1.0.0",
+  "description": "微信小程序英语听写应用",
+  "main": "app.js",
+  "scripts": {
+    "dev": "npm run build:npm",
+    "build:npm": "npm install && npm run build"
+  },
+  "keywords": [
+    "微信小程序",
+    "英语听写",
+    "TTS",
+    "云开发"
+  ],
+  "author": "CodeBuddy",
+  "license": "MIT",
+  "dependencies": {
+    "tdesign-miniprogram": "^1.10.0"
+  },
+  "devDependencies": {
+    "@types/wechat-miniprogram": "^3.4.0"
+  }
+}

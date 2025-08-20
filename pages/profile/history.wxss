@@ -1,0 +1,332 @@
+/* pages/profile/history.wxss */
+.history-container {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 搜索区域 */
+.search-section {
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+/* 筛选区域 */
+.filter-section {
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+/* 历史记录列表 */
+.history-list {
+  padding: 0 32rpx;
+}
+
+.history-item {
+  margin-bottom: 32rpx;
+}
+
+/* 日期分组 */
+.date-section {
+  display: flex;
+  align-items: center;
+  margin: 32rpx 0 24rpx;
+}
+
+.date-line {
+  flex: 1;
+  height: 1rpx;
+  background: #E0E0E0;
+}
+
+.date-text {
+  padding: 0 24rpx;
+  font-size: 24rpx;
+  color: #999999;
+  background: #F5F5F5;
+}
+
+/* 任务卡片 */
+.task-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.task-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 任务头部 */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.task-time {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+/* 任务内容 */
+.task-content {
+  margin-bottom: 20rpx;
+}
+
+.word-info {
+  margin-bottom: 16rpx;
+}
+
+.word-count {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-right: 16rpx;
+}
+
+.word-preview {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.4;
+}
+
+/* 任务统计 */
+.task-stats {
+  display: flex;
+  gap: 32rpx;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 4rpx;
+}
+
+.stat-value {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+/* 任务操作 */
+.task-actions {
+  display: flex;
+  gap: 16rpx;
+  justify-content: flex-end;
+}
+
+.task-actions t-button {
+  flex-shrink: 0;
+}
+
+/* 加载更多 */
+.load-more {
+  display: flex;
+  justify-content: center;
+  padding: 32rpx 0;
+}
+
+.load-more t-button {
+  width: 200rpx;
+}
+
+/* 加载状态 */
+.loading-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 32rpx;
+}
+
+.loading-text {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #666666;
+}
+
+/* 空状态 */
+.empty-section {
+  padding: 120rpx 32rpx;
+}
+
+/* 统计信息底部 */
+.stats-footer {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  padding: 32rpx 16rpx;
+  margin: 32rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stats-number {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1890FF;
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .history-list {
+    padding: 0 24rpx;
+  }
+  
+  .task-card {
+    padding: 20rpx;
+  }
+  
+  .task-stats {
+    gap: 24rpx;
+  }
+  
+  .task-actions {
+    flex-direction: column;
+    gap: 12rpx;
+  }
+  
+  .task-actions t-button {
+    width: 100%;
+  }
+}
+
+/* 动画效果 */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-card {
+  animation: slideInUp 0.5s ease forwards;
+}
+
+.history-item:nth-child(1) .task-card { animation-delay: 0.1s; }
+.history-item:nth-child(2) .task-card { animation-delay: 0.2s; }
+.history-item:nth-child(3) .task-card { animation-delay: 0.3s; }
+.history-item:nth-child(4) .task-card { animation-delay: 0.4s; }
+.history-item:nth-child(5) .task-card { animation-delay: 0.5s; }
+
+/* 搜索框样式调整 */
+.search-section t-search {
+  --td-search-bg-color: #F8F9FA;
+  --td-search-border-radius: 24rpx;
+}
+
+/* 标签页样式调整 */
+.filter-section t-tabs {
+  --td-tab-nav-bg-color: #FFFFFF;
+  --td-tab-item-color: #666666;
+  --td-tab-item-active-color: #1890FF;
+  --td-tab-track-color: #1890FF;
+}
+
+/* 按钮样式调整 */
+.task-actions t-button {
+  --td-button-default-bg-color: #F8F9FA;
+  --td-button-default-border-color: #E0E0E0;
+  --td-button-default-color: #666666;
+  font-size: 24rpx !important;
+  height: 60rpx !important;
+  padding: 0 16rpx !important;
+}
+
+/* 标签样式调整 */
+.task-header t-tag {
+  font-size: 22rpx !important;
+}
+
+/* 空状态样式调整 */
+.empty-section t-empty {
+  --td-empty-description-color: #999999;
+}
+
+.empty-section t-button {
+  width: 240rpx !important;
+  height: 80rpx !important;
+  border-radius: 40rpx !important;
+  margin-top: 32rpx !important;
+}
+
+/* 加载更多按钮样式 */
+.load-more t-button {
+  --td-button-light-bg-color: #F8F9FA;
+  --td-button-light-border-color: #E0E0E0;
+  --td-button-light-color: #666666;
+  height: 72rpx !important;
+  border-radius: 36rpx !important;
+}
+
+/* 统计数字动画 */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.stats-number {
+  animation: countUp 0.6s ease forwards;
+}
+
+.stats-footer .stats-item:nth-child(1) .stats-number { animation-delay: 0.1s; }
+.stats-footer .stats-item:nth-child(2) .stats-number { animation-delay: 0.2s; }
+.stats-footer .stats-item:nth-child(3) .stats-number { animation-delay: 0.3s; }
+
+/* 滑动删除效果 */
+.task-card.deleting {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+/* 搜索高亮 */
+.word-preview .highlight {
+  background: #FFF3CD;
+  color: #856404;
+  padding: 0 4rpx;
+  border-radius: 4rpx;
+}
+
+/* 下拉刷新样式 */
+.history-container {
+  --refresh-color: #1890FF;
+}

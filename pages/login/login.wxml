@@ -1,0 +1,72 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 顶部装饰 -->
+  <view class="login-header">
+    <view class="app-logo">
+      <text class="logo-icon">🎧</text>
+    </view>
+    <view class="app-title">英语听写</view>
+    <view class="app-subtitle">让英语学习更简单</view>
+  </view>
+
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <view class="card-content">
+      <!-- 欢迎文字 -->
+      <view class="welcome-text">
+        <text class="welcome-title">欢迎使用</text>
+        <text class="welcome-desc">请登录后开始您的英语听写练习</text>
+      </view>
+
+      <!-- 功能介绍 -->
+      <view class="features">
+        <view class="feature-item">
+          <text class="feature-icon">📝</text>
+          <text class="feature-text">输入单词，智能生成语音</text>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">🔊</text>
+          <text class="feature-text">标准发音，听写练习</text>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">📊</text>
+          <text class="feature-text">记录历史，跟踪进度</text>
+        </view>
+      </view>
+
+      <!-- 登录按钮 -->
+      <view class="login-actions">
+        <t-button 
+          wx:if="{{!loading}}"
+          theme="primary" 
+          size="large" 
+          block
+          bind:tap="handleLogin"
+          class="login-btn"
+        >
+          微信授权登录
+        </t-button>
+        
+        <view wx:if="{{loading}}" class="loading-container">
+          <t-loading theme="circular" size="40rpx" />
+          <text class="loading-text">登录中...</text>
+        </view>
+      </view>
+
+      <!-- 用户协议 -->
+      <view class="agreement">
+        <text class="agreement-text">
+          登录即表示同意
+          <text class="agreement-link">《用户协议》</text>
+          和
+          <text class="agreement-link">《隐私政策》</text>
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="login-footer">
+    <text class="footer-text">专注英语听写练习</text>
+  </view>
+</view>

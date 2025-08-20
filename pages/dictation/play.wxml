@@ -1,0 +1,163 @@
+<!--pages/dictation/play.wxml-->
+<view class="play-container">
+  <!-- 顶部进度区域 -->
+  <view class="progress-section">
+    <view class="progress-header">
+      <text class="progress-text">{{currentIndex + 1}} / {{totalWords}}</text>
+      <text class="task-title">听写练习</text>
+    </view>
+    <t-progress 
+      percentage="{{progressPercentage}}" 
+      theme="primary"
+      stroke-width="8rpx"
+      class="progress-bar"
+    />
+  </view>
+
+  <!-- 当前单词显示区域 -->
+  <view class="word-section">
+    <view class="word-card">
+      <view class="word-number">
+        <text class="number-text">第 {{currentIndex + 1}} 个单词</text>
+      </view>
+      
+      <!-- 加载状态 -->
+      <view class="loading-state" wx:if="{{loading}}">
+        <t-loading theme="circular" size="60rpx" />
+        <text class="loading-text">准备中...</text>
+      </view>
+
+      <!-- 播放状态 -->
+      <view class="play-state" wx:elif="{{!loading}}">
+        <!-- 播放按钮 -->
+        <view class="play-button-wrapper">
+          <view 
+            class="play-button {{playing ? 'playing' : ''}}" 
+            bind:tap="togglePlay"
+          >
+            <view class="play-icon">
+              <text wx:if="{{!playing}}">▶</text>
+              <text wx:else>⏸</text>
+            </view>
+          </view>
+          <text class="play-hint">点击播放单词发音</text>
+        </view>
+
+        <!-- 音频信息 -->
+        <view class="audio-info" wx:if="{{currentWord}}">
+          <text class="word-text">{{showWord ? currentWord.word : '***'}}</text>
+          <view class="audio-controls">
+            <t-button 
+              size="small" 
+              variant="text" 
+              bind:tap="toggleWordDisplay"
+              class="control-btn"
+            >
+              {{showWord ? '隐藏单词' : '显示单词'}}
+            </t-button>
+            <t-button 
+              size="small" 
+              variant="text" 
+              bind:tap="replayAudio"
+              disabled="{{!canReplay}}"
+              class="control-btn"
+            >
+              重播
+            </t-button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 错误状态 -->
+      <view class="error-state" wx:if="{{error}}">
+        <text class="error-icon">⚠️</text>
+        <text class="error-text">{{error}}</text>
+        <t-button 
+          size="small" 
+          theme="primary" 
+          bind:tap="retryLoad"
+          class="retry-btn"
+        >
+          重试
+        </t-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区域 -->
+  <view class="action-section">
+    <!-- 完成当前单词 -->
+    <t-button
+      wx:if="{{!isLastWord}}"
+      theme="primary"
+      size="large"
+      block
+      disabled="{{!canComplete}}"
+      bind:tap="completeCurrentWord"
+      class="complete-btn"
+    >
+      完成这个单词
+    </t-button>
+
+    <!-- 最后一个单词的完成按钮 -->
+    <t-button
+      wx:else
+      theme="success"
+      size="large"
+      block
+      disabled="{{!canComplete}}"
+      bind:tap="finishDictation"
+      class="finish-btn"
+    >
+      结束听写
+    </t-button>
+
+    <!-- 操作提示 -->
+    <view class="action-tips">
+      <text class="tips-text" wx:if="{{!canComplete}}">
+        💡 请先播放单词发音
+      </text>
+      <text class="tips-text" wx:else>
+        ✅ 听完发音后点击完成按钮
+      </text>
+    </view>
+  </view>
+
+  <!-- 单词列表预览 -->
+  <view class="word-list-section">
+    <view class="list-header">
+      <text class="list-title">单词列表</text>
+      <t-button 
+        size="small" 
+        variant="text" 
+        bind:tap="toggleListExpand"
+        class="expand-btn"
+      >
+        {{listExpanded ? '收起' : '展开'}}
+      </t-button>
+    </view>
+    
+    <view class="word-list {{listExpanded ? 'expanded' : ''}}">
+      <view 
+        class="word-item {{index === currentIndex ? 'current' : ''}} {{item.completed ? 'completed' : ''}}"
+        wx:for="{{wordList}}" 
+        wx:key="index"
+        bind:tap="jumpToWord"
+        data-index="{{index}}"
+      >
+        <text class="word-item-text">{{item.word}}</text>
+        <view class="word-item-status">
+          <text wx:if="{{item.completed}}" class="status-icon completed">✓</text>
+          <text wx:elif="{{index === currentIndex}}" class="status-icon current">▶</text>
+          <text wx:else class="status-icon pending">○</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>
+
+<!-- Toast 提示 -->
+<t-toast id="t-toast" />

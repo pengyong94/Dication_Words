@@ -1,0 +1,200 @@
+<!--pages/dictation/result.wxml-->
+<view class="result-container">
+  <!-- 加载状态 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <t-loading theme="circular" size="60rpx" />
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 结果内容 -->
+  <view class="result-content" wx:else>
+    <!-- 顶部统计卡片 -->
+    <view class="stats-card">
+      <view class="stats-header">
+        <text class="stats-title">听写完成</text>
+        <view class="completion-time">
+          <text class="time-text">{{completionTime}}</text>
+        </view>
+      </view>
+      
+      <view class="stats-body">
+        <view class="stat-item">
+          <text class="stat-number">{{totalWords}}</text>
+          <text class="stat-label">总单词数</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-number">{{completedWords}}</text>
+          <text class="stat-label">已完成</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-number">{{formattedDuration}}</text>
+          <text class="stat-label">用时</text>
+        </view>
+      </view>
+
+      <!-- 完成度进度条 -->
+      <view class="completion-progress">
+        <view class="progress-info">
+          <text class="progress-label">完成度</text>
+          <text class="progress-percentage">{{completionRate}}%</text>
+        </view>
+        <view class="progress-bar">
+          <view 
+            class="progress-fill" 
+            style="width: {{completionRate}}%"
+          ></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 单词详情列表 -->
+    <view class="word-details-section">
+      <view class="section-header">
+        <text class="section-title">单词详情</text>
+        <t-tag 
+          theme="{{allCompleted ? 'success' : 'warning'}}" 
+          variant="light"
+          size="small"
+        >
+          {{allCompleted ? '全部完成' : '部分完成'}}
+        </t-tag>
+      </view>
+
+      <view class="word-list">
+        <view 
+          class="word-item {{item.completed ? 'completed' : 'incomplete'}}"
+          wx:for="{{wordDetails}}" 
+          wx:key="index"
+        >
+          <view class="word-info">
+            <view class="word-header">
+              <text class="word-text">{{item.word}}</text>
+              <view class="word-status">
+                <text wx:if="{{item.completed}}" class="status-icon completed">✓</text>
+                <text wx:else class="status-icon incomplete">○</text>
+              </view>
+            </view>
+            
+            <view class="word-meta" wx:if="{{item.completed}}">
+              <text class="play-time">播放时间: {{formatTime(item.playedAt)}}</text>
+            </view>
+          </view>
+
+          <!-- 重播按钮 -->
+          <view class="word-actions">
+            <t-button 
+              size="small" 
+              variant="outline" 
+              theme="primary"
+              bind:tap="replayWord"
+              data-word="{{item.word}}"
+              data-url="{{item.audioUrl}}"
+              disabled="{{!item.audioUrl}}"
+              class="replay-btn"
+            >
+              🔊 重播
+            </t-button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮区域 -->
+    <view class="action-section">
+      <view class="action-buttons">
+        <!-- 重新练习 -->
+        <t-button
+          theme="light"
+          size="large"
+          bind:tap="restartDictation"
+          class="action-btn restart-btn"
+        >
+          🔄 重新练习
+        </t-button>
+
+        <!-- 返回首页 -->
+        <t-button
+          theme="primary"
+          size="large"
+          bind:tap="goHome"
+          class="action-btn home-btn"
+        >
+          🏠 返回首页
+        </t-button>
+      </view>
+
+      <!-- 分享按钮 -->
+      <view class="share-section">
+        <t-button
+          theme="light"
+          size="medium"
+          open-type="share"
+          class="share-btn"
+        >
+          📤 分享成果
+        </t-button>
+      </view>
+    </view>
+
+    <!-- 学习建议 -->
+    <view class="suggestion-section" wx:if="{{suggestions.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">学习建议</text>
+      </view>
+      
+      <view class="suggestion-list">
+        <view 
+          class="suggestion-item"
+          wx:for="{{suggestions}}" 
+          wx:key="index"
+        >
+          <text class="suggestion-icon">💡</text>
+          <text class="suggestion-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史记录入口 -->
+    <view class="history-section">
+      <t-button
+        variant="text"
+        size="medium"
+        bind:tap="goToHistory"
+        class="history-btn"
+      >
+        📚 查看历史记录
+      </t-button>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-section" wx:if="{{error}}">
+    <t-empty
+      icon="error"
+      description="{{error}}"
+    >
+      <t-button 
+        theme="primary" 
+        size="medium"
+        bind:tap="retryLoad"
+        slot="action"
+      >
+        重试
+      </t-button>
+    </t-empty>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>
+
+<!-- 音频播放器（隐藏） -->
+<audio 
+  id="replayAudio" 
+  src="{{currentAudioUrl}}" 
+  hidden
+  bind:ended="onAudioEnded"
+  bind:error="onAudioError"
+></audio>

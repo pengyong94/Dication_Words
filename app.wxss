@@ -1,0 +1,230 @@
+/**app.wxss**/
+@import './miniprogram_npm/tdesign-miniprogram/common/style/index.wxss';
+
+/* 全局样式 */
+page {
+  background-color: #F5F5F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 主色调 */
+.primary-color {
+  color: #1890FF;
+}
+
+.primary-bg {
+  background-color: #1890FF;
+}
+
+/* 容器样式 */
+.container {
+  padding: 32rpx;
+  min-height: 100vh;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.card-content {
+  padding: 32rpx;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: #1890FF;
+  color: #FFFFFF;
+  border-radius: 8rpx;
+  border: none;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #1890FF;
+  border: 2rpx solid #1890FF;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+/* 文本样式 */
+.text-primary {
+  color: #1890FF;
+}
+
+.text-secondary {
+  color: #666666;
+}
+
+.text-muted {
+  color: #999999;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-large {
+  font-size: 36rpx;
+  font-weight: 500;
+}
+
+.text-medium {
+  font-size: 32rpx;
+}
+
+.text-small {
+  font-size: 28rpx;
+}
+
+/* 布局样式 */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* 间距样式 */
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mt-32 { margin-top: 32rpx; }
+.mb-16 { margin-bottom: 16rpx; }
+.mb-24 { margin-bottom: 24rpx; }
+.mb-32 { margin-bottom: 32rpx; }
+.ml-16 { margin-left: 16rpx; }
+.mr-16 { margin-right: 16rpx; }
+
+.p-16 { padding: 16rpx; }
+.p-24 { padding: 24rpx; }
+.p-32 { padding: 32rpx; }
+
+/* 输入框样式 */
+.input-wrapper {
+  background: #FFFFFF;
+  border-radius: 8rpx;
+  border: 2rpx solid #E8E8E8;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.input-wrapper.focus {
+  border-color: #1890FF;
+}
+
+.input {
+  width: 100%;
+  font-size: 32rpx;
+  color: #333333;
+  line-height: 1.5;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48rpx;
+  color: #999999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 96rpx 32rpx;
+  color: #999999;
+}
+
+.empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.5;
+}
+
+/* 音频播放器样式 */
+.audio-player {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.play-button {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #1890FF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 24rpx;
+}
+
+.play-icon {
+  width: 48rpx;
+  height: 48rpx;
+  color: #FFFFFF;
+}
+
+.progress-bar {
+  height: 8rpx;
+  background: #E8E8E8;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #1890FF;
+  transition: width 0.3s ease;
+}
+
+/* 单词卡片样式 */
+.word-card {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  border-left: 8rpx solid #1890FF;
+}
+
+.word-text {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.word-status {
+  font-size: 24rpx;
+  color: #999999;
+}
